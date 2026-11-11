@@ -40,12 +40,8 @@ export default function Home() {
   }, []);
 
   const heroMotion = {
-    '--hero-copy-y': `${heroProgress * -150}px`,
-    '--hero-copy-scale': `${1 - heroProgress * 0.18}`,
-    '--hero-copy-fade': `${1 - heroProgress * 0.9}`,
-    '--hero-media-y': `${heroProgress * -92}px`,
-    '--hero-media-scale': `${1 + heroProgress * 0.09}`,
-    '--hero-media-fade': `${1 - heroProgress * 0.28}`,
+    '--hero-shift': `${heroProgress * -58}px`,
+    '--hero-fade': 1 - heroProgress * 0.72,
   };
 
   return (

@@ -7,7 +7,7 @@ export const brand = {
 export const contact = {
   instagram: { handle: '@greennestfarm', url: 'https://www.instagram.com/greennestfarm.pk/' },
   email: 'greennestfarm.pk@gmail.com',
-  phoneLabel: '+923211016001',
+  phoneLabel: '+92 321 101 6001',
   phoneHref: 'tel:+923211016001',
   whatsappLabel: 'Chat on WhatsApp',
   whatsappHref: 'https://wa.me/923211016001',

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Placeholder from '../components/Placeholder.jsx';
+import OptionSelect from '../components/OptionSelect.jsx';
 import { products, contact } from '../data/site.js';
+import { eggQuantityOptions } from '../data/eggs.js';
 
 const Arrow = () => (
   <svg className="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -11,7 +13,10 @@ const Arrow = () => (
 );
 
 export default function Products() {
+  const navigate = useNavigate();
   const [whatsappProduct, setWhatsappProduct] = useState(null);
+  const [eggOrderOpen, setEggOrderOpen] = useState(false);
+  const [eggQuantity, setEggQuantity] = useState('6');
 
   const openWhatsApp = () => {
     if (!whatsappProduct) return;
@@ -40,13 +45,23 @@ export default function Products() {
               <p>{p.body}</p>
               <p className="p-meta">{p.meta}</p>
               <div className="p-actions">
-                <button
-                  type="button"
-                  className="btn btn-gold"
-                  onClick={() => setWhatsappProduct(p)}
-                >
-                  Order on WhatsApp <Arrow />
-                </button>
+                {p.id === 'desi-eggs' ? (
+                  <button
+                    type="button"
+                    className="btn btn-gold"
+                    onClick={() => setEggOrderOpen(true)}
+                  >
+                    Order Now <Arrow />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-gold"
+                    onClick={() => setWhatsappProduct(p)}
+                  >
+                    Order on WhatsApp <Arrow />
+                  </button>
+                )}
               </div>
             </div>
             <figure>
@@ -99,6 +114,51 @@ export default function Products() {
               </button>
               <button type="button" className="btn btn-paper" onClick={() => setWhatsappProduct(null)}>
                 Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {eggOrderOpen && (
+        <div
+          className="whatsapp-modal-backdrop"
+          onClick={() => setEggOrderOpen(false)}
+        >
+          <div
+            className="whatsapp-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setEggOrderOpen(false)}
+              aria-label="Close"
+            >
+              ×
+            </button>
+
+            <p className="eyebrow">Green Nest Farm</p>
+            <h2>Order Desi Eggs</h2>
+            <p>Select the quantity you'd like to order.</p>
+
+            <div className="field egg-modal-field">
+              <label htmlFor="egg-quantity">Quantity</label>
+              <OptionSelect
+                id="egg-quantity"
+                value={eggQuantity}
+                onChange={setEggQuantity}
+                options={eggQuantityOptions}
+                ariaLabel="Choose the number of eggs"
+              />
+            </div>
+
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn btn-gold"
+                onClick={() => navigate(`/order-eggs?qty=${eggQuantity}`)}
+              >
+                Continue to billing <Arrow />
               </button>
             </div>
           </div>

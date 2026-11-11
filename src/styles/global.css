@@ -620,7 +620,7 @@ a.row:hover .i-arrow {
   font-weight: 400;
   font-size: clamp(1.6rem, 3.2vw, 2.5rem);
   line-height: 1.3;
-  color: #EFE9D6;
+  color: var(--green-950);
 }
 
 .gold-i {
@@ -637,21 +637,18 @@ a.row:hover .i-arrow {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(239, 233, 214, 0.55);
+  color: var(--green-950);
 }
 
 /* =========================================================
    STATS BAND
    ========================================================= */
 
-.stats {
-  border-block: 1px solid var(--line);
-}
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 36px;
+  gap: 20px;
   width: auto;
   padding: 65px 0;
 }
@@ -796,7 +793,7 @@ a.row:hover .i-arrow {
 }
 
 .visit h2 {
-  color: var(--green-900);
+  color: var(--green-950);
   font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
 
@@ -810,7 +807,7 @@ a.row:hover .i-arrow {
   margin-top: 16px;
   font-size: 0.85rem;
   letter-spacing: 0.06em;
-  color: rgb(145, 88, 4);
+  color: var(--gold);
 }
 
 /* =========================================================
@@ -1114,7 +1111,7 @@ a.row:hover .i-arrow {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 0px;
+  padding: 6px 0;
   font-size: 0.95rem;
   text-decoration: none;
   color: #E9E4D2;
@@ -1203,7 +1200,7 @@ a.f-item:hover {
     grid-template-columns: .5fr .5fr;
     gap: 32px;
     width: auto;
-    padding: 24px 10px;
+    padding: 24px 0;
   }
 
   .about-grid {
@@ -1231,6 +1228,11 @@ a.f-item:hover {
     justify-items: center;
     text-align: center;
     gap: 36px;
+  }
+
+  .f-col {
+    justify-self: start;
+    text-align: left;
   }
 
   .f-col--right {
@@ -1361,7 +1363,8 @@ a.f-item:hover {
   .stats-grid {
     grid-template-columns: 1fr 1fr;
     width: auto;
-    gap: 26px;
+    gap: 20px;
+    padding: 65px 20px;
   }
 
   .f-bottom {
@@ -1661,45 +1664,19 @@ body::before {
 /* Hero content moves upward and fades as the page scrolls, then returns naturally
    when the user scrolls back toward the top. The fixed background silhouette is
    independent of this motion. */
-@media (min-width: 901px) {
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding-top: 150px;
-    padding-bottom: 120px;
-  }
-}
-
-@media (max-width: 900px) {
-  .hero {
-    min-height: 88vh;
-    display: flex;
-    align-items: center;
-  }
-}
-
-/* Scroll-driven hero animation inspired by the La Forza reference: the hero
-   content lifts, scales slightly, and fades as the user scrolls, while the
-   document itself continues to scroll normally. The farm silhouette stays
-   independent so the horizon remains visually anchored. */
-.hero-copy {
-  transform: translate3d(0, var(--hero-copy-y, 0px), 0) scale(var(--hero-copy-scale, 1));
-  transform-origin: left center;
-  opacity: var(--hero-copy-fade, 1);
-  will-change: transform, opacity;
-}
-
-.hero-media {
-  transform: translate3d(0, var(--hero-media-y, 0px), 0) scale(var(--hero-media-scale, 1));
-  transform-origin: center center;
-  opacity: var(--hero-media-fade, 1);
-  will-change: transform, opacity;
-}
-
 .hero-copy,
 .hero-media {
-  transition: transform 0.12s linear, opacity 0.12s linear;
+  transform: translateY(var(--hero-shift, 0px));
+  opacity: var(--hero-fade, 1);
+  will-change: transform, opacity;
+}
+
+.hero-copy {
+  transition: transform 0.08s linear, opacity 0.08s linear;
+}
+
+.hero-media {
+  transition: transform 0.08s linear, opacity 0.08s linear;
 }
 
 /* Farm animals + farm horizon background image. */
@@ -1895,14 +1872,14 @@ body::before {
   }
 }
 
-.manifesto {
-  background: linear-gradient(90deg, #025f26 0%, #012c17 100%);
+.manifesto,
+.visit {
+  background: linear-gradient(90deg, #FBF8F1 0%, #E8DEC7 100%);
 }
 
 .stats,
 .teaser,
-.booking,
-.visit {
+.booking {
   background: linear-gradient(90deg, #FBF8F1 0%, #E8DEC7 100%);
 }
 
@@ -1926,7 +1903,7 @@ body::before {
 
   .footer-grid>.f-brand {
     justify-self: center;
-    min-width: 220px;
+    min-width: 400px;
   }
 
   .footer-grid>.f-col--right {
@@ -1940,7 +1917,6 @@ body::before {
 
   .footer-grid>.f-col--right .f-item {
     justify-content: flex-end;
-    text-align: center;
   }
 
   .footer-map {
@@ -2162,4 +2138,67 @@ body::before {
     width: 100%;
     justify-content: center;
   }
+}
+
+/* Footer desktop positioning */
+@media (min-width: 901px) {
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 260px) auto minmax(400px, 260px);
+    align-items: center;
+    width: 100%;
+  }
+
+  .footer-grid .f-col:first-child {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .footer-grid .f-brand {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .f-item {
+    text-align: center;
+  }
+
+  .footer-grid .f-col--right {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .footer-grid .f-col--right .f-item {
+    justify-content: flex-end;
+  }
+}
+/* Desi eggs: order modal tweaks + billing page. */
+.egg-modal-field {
+  margin-top: 24px;
+}
+
+.order-disclaimers {
+  max-width: 54ch;
+}
+
+.order-form .field,
+.order-form .field--full {
+  min-width: 0;
+}
+
+.cod-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1.5px dashed var(--gold);
+  border-radius: 14px;
+  background: rgba(239, 201, 63, 0.14);
+  color: var(--green-950);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.order-form {
+  margin-top: 30px;
 }

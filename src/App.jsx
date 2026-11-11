@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Products from './pages/Products.jsx';
 import Sacrifice from './pages/Sacrifice.jsx';
+import EggOrder from './pages/EggOrder.jsx';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/products" element={<Products />} />
         <Route path="/sacrifice" element={<Sacrifice />} />
+        <Route path="/order-eggs" element={<EggOrder />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
