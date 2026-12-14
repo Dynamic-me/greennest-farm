@@ -88,6 +88,7 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="nest-signature" aria-hidden="true">{brand.name}</div>
       <div className="wrap f-bottom">
         <span>© {year} {brand.name}. All rights reserved.</span>
         <span>{brand.tagline}</span>

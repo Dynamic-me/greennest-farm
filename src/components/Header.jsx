@@ -1,104 +1,54 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { navLinks, brand } from '../data/site.js';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { brand } from '../data/site.js';
+import '../styles/nest.css';
 
-const ArrowRight = () => (
-  <svg className="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14M13 5l7 7-7 7" />
-  </svg>
-);
+export function Basket() {
+  return <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 10h20M3 10l2.1 9a1 1 0 0 0 1 .8h11.8a1 1 0 0 0 1-.8L21 10M6.5 10 10 4m7.5 6L14 4M9 14l.5 2.5M15 14l-.5 2.5"/>
+  </svg>;
+}
 
 export default function Header() {
-  const navigate = useNavigate();
-  const [shrunk, setShrunk] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const lastY = useRef(0);
-
-  const handleBrandClick = (event) => {
-    event.preventDefault();
-
-    if (window.location.pathname === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    navigate('/');
-    window.setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 0);
-  };
-  const ticking = useRef(false);
-
+  const { hash, key } = useLocation();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const nav = useRef(null);
   useEffect(() => {
-    const SHRINK_AT = 90;
-    const update = () => {
-      ticking.current = false;
-      const y = window.scrollY || 0;
-      if (y > SHRINK_AT && y > lastY.current + 1) setShrunk(true);   // scrolling down -> tighten
-      else if (y < lastY.current - 1 || y <= SHRINK_AT) setShrunk(false);  // scrolling up / near top -> open up
-      lastY.current = y;
+    if (!open) return;
+    const desktop = matchMedia('(min-width: 921px)');
+    const close = () => setOpen(false);
+    const outside = event => {
+      if (!nav.current?.contains(event.target)) close();
     };
-    const onScroll = () => {
-      if (!ticking.current) {
-        ticking.current = true;
-        window.requestAnimationFrame(update);
-      }
+    document.addEventListener('pointerdown', outside);
+    desktop.addEventListener('change', close);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      desktop.removeEventListener('change', close);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    update();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Close mobile menu when route changes
+  }, [open]);
   useEffect(() => {
-    setMenuOpen(false);
-  }, [window.location.pathname]);
-
-  return (
-    <nav className={`navbar${shrunk ? ' shrunk' : ''}`} aria-label="Main">
-      <Link
-        className="brand"
-        to="/"
-        onClick={handleBrandClick}
-      >
-        <img className="brand-logo" src="/greennestfarm.png" alt="Green Nest Farm" />
-        <span className="brand-name">
-          <span className="brand-name-green">Green </span>
-          <span className="brand-name-nest">Nest</span>
-          <span className="brand-name-green"> Farm</span>
-        </span>
-      </Link>
-
-      <button
-        className={`nav-toggle${menuOpen ? ' open' : ''}`}
-        aria-expanded={menuOpen ? 'true' : 'false'}
-        aria-controls="nav-links"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        onClick={() => setMenuOpen(o => !o)}
-      >
-        <span /><span /><span />
+    setOpen(false);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    else window.scrollTo({top: 0, behavior: 'instant'});
+  }, [key, hash]);
+  return <nav ref={nav} className="farm-nav" aria-label="Main" onKeyDown={e => {
+    if (e.key === 'Escape') { setOpen(false); toggle.current.focus(); }
+  }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+    <div className="farm-bar">
+      <Link to="/" className="farm-brand" aria-label={brand.name}><img src="/nest/crest.webp" alt=""/><span>{brand.name}</span></Link>
+      <button type="button" ref={toggle} className="farm-menu" aria-controls="farm-links" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d={open?'M5 5L19 19M5 19L19 5':'M3 6H21M3 12H21M3 18H21'} /></svg>
       </button>
-
-      <div id="nav-links" className={`nav-links${menuOpen ? ' open' : ''}`}>
-        <ul className="nav-main-links">
-          {navLinks.filter(l => !l.cta).map(l => (
-            <li key={l.to}>
-              <NavLink to={l.to} end={l.to === '/'}>
-                {l.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-
-        {navLinks.filter(l => l.cta).map(l => (
-          <div className="nav-cta-wrapper" key={l.to}>
-            <NavLink to={l.to} className="nav-cta" end={l.to === '/'}>
-              {l.label}
-            </NavLink>
-          </div>
-        ))}
+      <div className={'farm-links' + (open ? ' is-open' : '')} id="farm-links">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/about">Our Farm</NavLink>
+        <NavLink to="/products">Products</NavLink>
+        <NavLink to="/sacrifice">Eid Qurbani</NavLink>
       </div>
-    </nav>
-  );
+      <Link className="farm-button farm-order" to="/#packs"><Basket/>Order eggs</Link>
+    </div>
+  </nav>;
 }
